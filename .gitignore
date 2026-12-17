@@ -1,0 +1,16 @@
+﻿# Build output
+*.exe
+*.o
+*.obj
+*.out
+*.a
+*.pdb
+*.ilk
+
+# IDE
+.vscode/
+.vs/
+*.code-workspace
+
+# Office tam
+~$*

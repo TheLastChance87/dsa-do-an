@@ -1,0 +1,65 @@
+test_file_trung_ma_bi_bo_qua (test_cli.TestCLI.test_file_trung_ma_bi_bo_qua) ... ok
+test_goi_ca_va_xem_vua_kham (test_cli.TestCLI.test_goi_ca_va_xem_vua_kham) ... ok
+test_hang_doi_trong (test_cli.TestCLI.test_hang_doi_trong) ... ok
+test_lua_chon_sai (test_cli.TestCLI.test_lua_chon_sai) ... ok
+test_luu_khi_thoat (test_cli.TestCLI.test_luu_khi_thoat) ... ok
+test_ma_khong_ton_tai (test_cli.TestCLI.test_ma_khong_ton_tai) ... ok
+test_nap_du_lieu (test_cli.TestCLI.test_nap_du_lieu) ... ok
+test_them_moi_nhan_seq_tiep_theo (test_cli.TestCLI.test_them_moi_nhan_seq_tiep_theo) ... ok
+test_them_trung_ma (test_cli.TestCLI.test_them_trung_ma) ... ok
+test_urgency_sai_thi_hoi_lai (test_cli.TestCLI.test_urgency_sai_thi_hoi_lai) ... ok
+test_add_find (test_engine.TestEngine.test_add_find) ... ok
+test_detect_missing_heap_record (test_engine.TestEngine.test_detect_missing_heap_record) ... ok
+test_duplicate (test_engine.TestEngine.test_duplicate) ... ok
+test_empty_missing (test_engine.TestEngine.test_empty_missing) ... ok
+test_invalid_inputs (test_engine.TestEngine.test_invalid_inputs) ... ok
+test_leave_highest (test_engine.TestEngine.test_leave_highest) ... ok
+test_leave_other (test_engine.TestEngine.test_leave_other) ... ok
+test_mixed_sequence (test_engine.TestEngine.test_mixed_sequence) ... ok
+test_partial_write_failure_blocks_all_operations (test_engine.TestEngine.test_partial_write_failure_blocks_all_operations) ... ok
+test_priority (test_engine.TestEngine.test_priority) ... ok
+test_recent_capacity (test_engine.TestEngine.test_recent_capacity) ... ok
+test_snapshots (test_engine.TestEngine.test_snapshots) ... ok
+test_tie_break (test_engine.TestEngine.test_tie_break) ... ok
+test_update_decrease (test_engine.TestEngine.test_update_decrease) ... ok
+test_update_increase (test_engine.TestEngine.test_update_increase) ... ok
+test_update_same_preserves_seq (test_engine.TestEngine.test_update_same_preserves_seq) ... ok
+test_random_operations_match_reference (test_engine_sequence.TestEngineSequence.test_random_operations_match_reference) ... ok
+test_buffer_rong (test_recent.TestRecentBuffer.test_buffer_rong) ... ok
+test_capacity_khong_hop_le (test_recent.TestRecentBuffer.test_capacity_khong_hop_le) ... ok
+test_chua_day (test_recent.TestRecentBuffer.test_chua_day) ... ok
+test_ghi_de_vong_2 (test_recent.TestRecentBuffer.test_ghi_de_vong_2) ... ok
+test_luu_ca_dict_benh_nhan (test_recent.TestRecentBuffer.test_luu_ca_dict_benh_nhan) ... ok
+test_n_bang_0_hoac_am (test_recent.TestRecentBuffer.test_n_bang_0_hoac_am) ... ok
+test_n_lon_hon_so_phan_tu (test_recent.TestRecentBuffer.test_n_lon_hon_so_phan_tu) ... ok
+test_vua_day (test_recent.TestRecentBuffer.test_vua_day) ... ok
+test_file_chi_co_tieu_de (test_storage.TestStorage.test_file_chi_co_tieu_de) ... ok
+test_file_rong_hoan_toan (test_storage.TestStorage.test_file_rong_hoan_toan) ... ok
+test_file_thieu_cot (test_storage.TestStorage.test_file_thieu_cot) ... ok
+test_khong_sap_xep (test_storage.TestStorage.test_khong_sap_xep) ... ok
+test_load_roi_save_file_giong_het (test_storage.TestStorage.test_load_roi_save_file_giong_het) ... ok
+test_save_danh_sach_rong (test_storage.TestStorage.test_save_danh_sach_rong) ... ok
+test_save_roi_load_khong_doi (test_storage.TestStorage.test_save_roi_load_khong_doi) ... ok
+test_real_cli_storage (test_tv3_integration.TestTV3Integration.test_real_cli_storage) ... ok
+test_real_data_100k_csv (test_tv3_integration.TestTV3Integration.test_real_data_100k_csv) ... ok
+test_real_data_10k (test_tv3_integration.TestTV3Integration.test_real_data_10k) ... ok
+test_real_recent (test_tv3_integration.TestTV3Integration.test_real_recent) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.470s
+
+OK
+DEMO TV3 - HASH/HEAP TEST DOUBLES / KHONG PHAI HE THONG THAT
+  Waiting IDs (hash = heap): BN000001, BN000002, BN000003, BN000004
+MC1: find BN000003 -> Patient(id='BN000003', name='Cuong', urgency=3, seq=3) ; BN000999 -> None
+MC2: call_next -> BN000002 (same urgency, earlier seq)
+  Waiting IDs (hash = heap): BN000001, BN000003, BN000004
+TC1: BN000001 urgency = 5 ; seq = 1
+  Waiting IDs (hash = heap): BN000001, BN000003, BN000004
+TC2: leave BN000001 -> OK; find BN000001 -> None
+  Waiting IDs (hash = heap): BN000003, BN000004
+Next patient -> BN000004
+  Waiting IDs (hash = heap): BN000003
+TC3: recent -> BN000004, BN000002
+DEMO PASS. TV4 RecentBuffer real; hash/heap simulated; no benchmark.
+ALL CHECKS PASSED (hash/heap simulated; TV4 modules real).

@@ -1,0 +1,22 @@
+test_add_find (test_engine.TestEngine.test_add_find) ... ok
+test_detect_missing_heap_record (test_engine.TestEngine.test_detect_missing_heap_record) ... ok
+test_duplicate (test_engine.TestEngine.test_duplicate) ... ok
+test_empty_missing (test_engine.TestEngine.test_empty_missing) ... ok
+test_invalid_inputs (test_engine.TestEngine.test_invalid_inputs) ... ok
+test_leave_highest (test_engine.TestEngine.test_leave_highest) ... ok
+test_leave_other (test_engine.TestEngine.test_leave_other) ... ok
+test_mixed_sequence (test_engine.TestEngine.test_mixed_sequence) ... ok
+test_partial_write_failure_blocks_all_operations (test_engine.TestEngine.test_partial_write_failure_blocks_all_operations) ... ok
+test_priority (test_engine.TestEngine.test_priority) ... ok
+test_recent_capacity (test_engine.TestEngine.test_recent_capacity) ... ok
+test_snapshots (test_engine.TestEngine.test_snapshots) ... ok
+test_tie_break (test_engine.TestEngine.test_tie_break) ... ok
+test_update_decrease (test_engine.TestEngine.test_update_decrease) ... ok
+test_update_increase (test_engine.TestEngine.test_update_increase) ... ok
+test_update_same_preserves_seq (test_engine.TestEngine.test_update_same_preserves_seq) ... ok
+test_random_operations_match_reference (test_engine_sequence.TestEngineSequence.test_random_operations_match_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.069s
+
+OK

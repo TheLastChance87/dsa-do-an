@@ -27,7 +27,7 @@ def make_patients(n, rng):
         patients.append({
             "id": "BN%06d" % i,                     # BN000001, BN000002, ...
             "name": rng.choice(HO) + " " + rng.choice(DEM) + " " + rng.choice(TEN),
-            "urgency": rng.randint(1, 10),          # 1 = nhẹ nhất, 10 = khẩn nhất
+            "urgency": rng.randint(1, 5),           # 1 = nhẹ nhất, 5 = khẩn nhất
             "seq": i,                               # thứ tự đến, tăng dần
         })
     return patients

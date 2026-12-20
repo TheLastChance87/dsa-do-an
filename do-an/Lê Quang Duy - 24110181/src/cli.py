@@ -2,7 +2,7 @@
 cli.py - Tầng presentation (giao diện dòng lệnh).
 
 CLI chỉ làm 3 việc:
-  1. Nhận lệnh và kiểm tra dữ liệu nhập (ví dụ urgency phải là số 1–10).
+  1. Nhận lệnh và kiểm tra dữ liệu nhập (ví dụ urgency phải là số 1–5).
   2. Gọi hàm của Engine (tầng DSA core) để xử lý.
   3. In kết quả ra màn hình.
 CLI KHÔNG tự tìm, tự sắp xếp hay tự chọn ca khẩn nhất (Mục 7.1 của đề).
@@ -43,12 +43,12 @@ def hien_thi(p):
 
 
 def nhap_urgency(loi_nhac):
-    """Hỏi đến khi người dùng nhập đúng số nguyên 1–10."""
+    """Hỏi đến khi người dùng nhập đúng số nguyên 1–5."""
     while True:
         s = input(loi_nhac).strip()
-        if s.isdigit() and 1 <= int(s) <= 10:
+        if s.isdigit() and 1 <= int(s) <= 5:
             return int(s)
-        print("  Mức khẩn phải là số từ 1 đến 10.")
+        print("  Mức khẩn phải là số từ 1 đến 5.")
 
 
 def nap_du_lieu(engine, file):
@@ -85,7 +85,7 @@ def chay(engine, file_luu, seq_max):
             if ma == "" or ten == "":
                 print("  Mã và họ tên không được để trống.")
                 continue
-            urg = nhap_urgency("  Mức khẩn (1–10, 10 là khẩn nhất): ")
+            urg = nhap_urgency("  Mức khẩn (1–5, 5 là khẩn nhất): ")
             p = Patient(ma, ten, urg, seq_max + 1)   # cấp seq tiếp theo
             try:
                 if engine.add(p):
@@ -106,7 +106,7 @@ def chay(engine, file_luu, seq_max):
 
         elif chon == "4":
             ma = input("  Mã bệnh nhân: ").strip()
-            urg = nhap_urgency("  Mức khẩn mới (1–10): ")
+            urg = nhap_urgency("  Mức khẩn mới (1–5): ")
             try:
                 p = engine.update_urgency(ma, urg)
                 print("  Đã cập nhật:", hien_thi(p) if p else "Không tìm thấy mã này.")

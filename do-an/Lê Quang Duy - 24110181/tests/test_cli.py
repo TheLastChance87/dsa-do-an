@@ -60,8 +60,8 @@ class TestCLI(unittest.TestCase):
         self.assertIn("Không thêm được", out)
 
     def test_urgency_sai_thi_hoi_lai(self):
-        out = chay_voi(["4", "BN000001", "11", "abc", "3", "0"], self.engine, self.luu, self.seq)
-        self.assertIn("phải là số từ 1 đến 10", out)
+        out = chay_voi(["4", "BN000001", "9", "abc", "3", "0"], self.engine, self.luu, self.seq)
+        self.assertIn("phải là số từ 1 đến 5", out)
         self.assertEqual(self.engine.find("BN000001").urgency, 3)
 
     def test_ma_khong_ton_tai(self):

@@ -20,8 +20,8 @@ class FakeEngine:
         self.recent = RecentBuffer(10)
 
     def add(self, p):
-        if p.urgency < 1 or p.urgency > 10:
-            raise ValueError("urgency phải từ 1 đến 10")
+        if p.urgency < 1 or p.urgency > 5:
+            raise ValueError("urgency phải từ 1 đến 5")
         if self.find(p.id):
             return False
         self.ds.append(p)

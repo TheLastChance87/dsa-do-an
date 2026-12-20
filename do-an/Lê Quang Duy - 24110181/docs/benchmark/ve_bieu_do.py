@@ -1,11 +1,11 @@
 """
 ve_bieu_do.py - Vẽ biểu đồ so sánh bản ngây thơ và bản dùng CTDL từ kết quả benchmark của TV5.
 
-Số liệu là của TV5 (Ân): file results_tv5.csv, sinh bởi bench/benchmark.py.
+Số liệu là của TV5 (Ân): do-an/An - 24110156/bench/results_tv5.csv, sinh bởi bench/benchmark.py.
 Cột: impl,n,operation,ops_per_run,repeats,mean_us,median_us. Biểu đồ dùng median_us.
 
 Chạy (cần matplotlib):  python ve_bieu_do.py [file_csv] [file_png]
-Mặc định đọc results_tv5_cua_An.csv và ghi bieu_do_benchmark.png cùng thư mục.
+Mặc định đọc file kết quả trong thư mục của Ân và ghi bieu_do_benchmark.png cùng thư mục này.
 """
 import csv
 import os
@@ -16,7 +16,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "results_tv5_cua_An.csv")
+DO_AN = os.path.join(HERE, "..", "..", "..")
+src = sys.argv[1] if len(sys.argv) > 1 else os.path.join(DO_AN, "An - 24110156", "bench", "results_tv5.csv")
 dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "bieu_do_benchmark.png")
 
 OPS = [("find", "Tìm theo mã (MC1)"),

@@ -31,7 +31,7 @@ Cả ba yêu cầu mô tả hành vi người dùng cần, không nêu cách cà
 
 - Dữ liệu giả lập, tối thiểu 10.000 hồ sơ, đo ở ít nhất hai mốc cách nhau ít nhất một bậc độ lớn (dự kiến 10.000 và 100.000).
 - Mỗi hồ sơ gồm: mã bệnh nhân, họ tên, mức khẩn cấp, số thứ tự đến.
-- Thang mức khẩn cấp: **cần nhóm chốt** (hiện có hai đề xuất là 1–5 và 1–10).
+- Thang mức khẩn cấp: số nguyên từ 1 đến 5, 5 là khẩn cấp nhất (khớp với Engine và dữ liệu mẫu của nhóm).
 - Mục tiêu quy mô cần xác nhận với giảng viên trước ngày 12.
 
 ## 6. Ngoài phạm vi

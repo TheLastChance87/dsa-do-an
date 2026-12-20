@@ -2,7 +2,7 @@
 
 ## Buổi 1 – ngày 20/12/2026 (chốt nền tảng chung)
 
-**Thành viên:** Lê Minh Hậu (TV1), Bùi Sĩ Khang (TV3), … (điền nốt các thành viên còn lại).
+**Thành viên:** Lê Minh Hậu (TV1), Nguyễn Ngọc Thịnh (TV2), Bùi Sĩ Khang (TV3), Lê Quang Duy (TV4), Nguyễn Phạm Phú Thiên Ân (TV5).
 
 **Đã thống nhất:**
 - Ngôn ngữ cài đặt: Python.
@@ -18,8 +18,6 @@
 - TV3 (Khang): Engine bản nháp đã có.
 - TV4: dữ liệu, lưu file, danh sách vừa khám và CLI đã đẩy lên nhánh `tv4`; đã ghép thử với Engine và hash table, chạy 10.000 bệnh nhân ổn.
 - Còn thiếu: heap của TV2 (push, pop, update_urgency, remove, kèm tên lớp và tên file để TV4 sửa CLI) và số liệu đo thời gian của TV5 (bản ngây thơ và bản dùng cấu trúc, ở 10.000 và 100.000 bệnh nhân).
-
-**Người nhận vai (theo tin nhắn nhóm, cần kiểm tra lại):** TV2 là Ngọc Thịnh, TV5 là Thiên Ân.
 
 **Việc tiếp theo:**
 | Việc | Người làm | Hạn |

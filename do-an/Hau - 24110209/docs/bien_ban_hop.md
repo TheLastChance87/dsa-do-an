@@ -10,8 +10,8 @@
 - Giao diện hash table: `put(key, value)`, `get(key)` (không có thì trả `None`), `remove(key)` (trả về giá trị vừa xóa, không có thì trả `None`), `values()`.
 - Khóa của hash table là chuỗi mã bệnh nhân.
 
-**Đề xuất chốt, chờ các thành viên xác nhận:**
-- Thang mức khẩn cấp: 1–5 (5 là khẩn cấp nhất), khớp với Engine và dữ liệu mẫu hiện có. Hậu đã đề xuất trong nhóm ngày 20/12/2026.
+**Đã thống nhất:**
+- Thang mức khẩn cấp: 1–5 (5 là khẩn cấp nhất), khớp với Engine và dữ liệu mẫu hiện có. Nhóm đã thống nhất.
 
 **Tiến độ ngày 20/12/2026:**
 - TV1 (Hậu): hash table xong, đã đẩy lên nhánh `tv1-hash-table`.

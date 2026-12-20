@@ -1,7 +1,7 @@
-"""Exercise TV3 with TV1 HashTable and TV4 CLI, storage, and RecentBuffer.
+"""Exercise TV3 with TV1 HashTable, TV2 Heap, and TV4 CLI, storage, and RecentBuffer.
 
-Pass the TV1 src directory and the TV4 directory containing src/ and data/.
-The existing FakeHeap isolates these interfaces until TV2 is integrated.
+By default, load the modules and CSVs from the sibling team directories.
+Use --tv2-src to point to the Heap source in a tv2-heap checkout if needed.
 """
 
 import argparse
@@ -57,26 +57,36 @@ def check_csv(csv_path, row_count, *, cli, storage, engine, patient_type):
 
 
 def main():
+    tv3_root = Path(__file__).resolve().parents[1]
+    project_dir = tv3_root.parent
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tv1-src", type=Path, required=True, help="Directory with hash_table.py")
-    parser.add_argument("--tv4-root", type=Path, required=True, help="Directory with src/ and data/")
+    parser.add_argument("--tv1-src", type=Path, default=project_dir / "Hau - 24110209" / "src",
+                        help="Directory with hash_table.py")
+    parser.add_argument("--tv2-src", type=Path, default=project_dir / "Thinh - 24110338" / "src",
+                        help="Directory with the real heap.py")
+    parser.add_argument("--tv4-root", type=Path, default=project_dir / "Lê Quang Duy - 24110181",
+                        help="Directory with src/ and data/")
     args = parser.parse_args()
     tv1_src = args.tv1_src.resolve(strict=True)
+    tv2_src = args.tv2_src.resolve()
+    if not (tv2_src / "heap.py").is_file():
+        parser.error(f"heap.py not found in {tv2_src}. Pass --tv2-src from tv2-heap.")
     tv4_root = args.tv4_root.resolve(strict=True)
-    tv3_src = Path(__file__).resolve().parents[1] / "src"
-    sys.path[:0] = [str(tv3_src), str(tv1_src), str(tv4_root / "src")]
+    sys.path[:0] = [str(tv3_root / "src"), str(tv1_src), str(tv2_src), str(tv4_root / "src")]
 
     import cli
     import storage
     from engine import Engine
     from hash_table import HashTable
+    from heap import Heap
     from patient import Patient
     from recent import RecentBuffer
-    from tv3_doubles import FakeHeap
 
     for name, count in [("patients_10k.csv", 10_000), ("patients_100k.csv", 100_000)]:
+        heap = Heap()
         check_csv(tv4_root / "data" / name, count, cli=cli, storage=storage,
-                  engine=Engine(HashTable(), FakeHeap(), RecentBuffer(10)), patient_type=Patient)
+                  engine=Engine(HashTable(), heap, RecentBuffer(10)), patient_type=Patient)
+        heap.check_invariants()
 
 
 if __name__ == "__main__":

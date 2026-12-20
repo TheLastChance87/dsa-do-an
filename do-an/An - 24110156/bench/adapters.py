@@ -20,11 +20,11 @@ HAU = DOAN / "Hau - 24110209"
 DUY = DOAN / "Lê Quang Duy - 24110181"
 
 # Thư mục chứa module cần import
-SRC_DIRS = [KHANG / "src", HAU / "src", DUY / "src", KHANG / "tests"]
+SRC_DIRS = [KHANG / "src", HAU / "src", DUY / "src", KHANG / "tests", DOAN / "Thinh - 24110338" / "src"]
 
 # "fake": dùng FakeHeap của Khang (O(n), CHỈ để chạy test, KHÔNG dùng để đo benchmark)
 # "real": dùng Heap thật của Thịnh sau khi vào main (điền 2 dòng import bên dưới)
-HEAP_MODE = "fake"
+HEAP_MODE = "real"
 
 
 def build_parts():
@@ -36,8 +36,8 @@ def build_parts():
     from hash_table import HashTable           # Hậu
     from recent import RecentBuffer            # Duy
     if HEAP_MODE == "real":
-        from heap import PriorityHeap          # TODO: đổi theo file/class của Thịnh
-        heap = PriorityHeap()
+        from heap import Heap          # TODO: đổi theo file/class của Thịnh
+        heap = Heap()
     else:
         from tv3_doubles import FakeHeap       # Khang
         heap = FakeHeap()

@@ -21,8 +21,16 @@ Mặc định nạp data/patients_10k.csv, lưu ra data/patients_saved.csv
 import os
 import sys
 
-import storage
-from patient import Patient   # src/patient.py của TV3
+# Code của mỗi thành viên nằm ở thư mục riêng trong do-an/.
+# Thêm src/ của TV1 (hash_table), TV2 (heap), TV3 (engine, patient) vào đường dẫn import.
+_DO_AN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+for _ten in ("Hau - 24110209", "Thinh - 24110338", "Khang - 24110238"):
+    _p = os.path.join(_DO_AN, _ten, "src")
+    if os.path.isdir(_p) and _p not in sys.path:
+        sys.path.append(_p)
+
+import storage  # noqa: E402
+from patient import Patient   # noqa: E402  (src/patient.py của TV3)
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 
@@ -142,8 +150,7 @@ def main(engine):
 
 
 def tao_engine():
-    """Lắp Engine thật từ 3 cấu trúc (Engine(index, heap, recent) theo TV3).
-    CẦN SỬA tên lớp hash/heap cho khớp code thật của TV1, TV2."""
+    """Lắp Engine thật: HashTable (TV1), Heap (TV2), RecentBuffer (TV4), Engine (TV3)."""
     from engine import Engine
     from hash_table import HashTable
     from heap import Heap

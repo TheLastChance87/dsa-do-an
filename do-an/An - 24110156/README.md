@@ -12,6 +12,5 @@
     py "do-an/An - 24110156/bench/benchmark.py" --data10k "do-an/Lê Quang Duy - 24110181/data/patients_10k.csv" --data100k "do-an/Lê Quang Duy - 24110181/data/patients_100k.csv" --out "do-an/An - 24110156/bench/results_tv5.csv"
 
 ## Lưu ý
-- Heap thật chưa có trên main nên adapters.py tạm dùng FakeHeap (HEAP_MODE = "fake").
-  Số đo benchmark chỉ có giá trị khi chuyển sang HEAP_MODE = "real".
+- adapters.py dùng Heap thật của TV2 (HEAP_MODE = "real"). Kết quả benchmark: bench/results_tv5.csv.
 - Dữ liệu dùng chung: patients_10k.csv và patients_100k.csv của TV4 (seed 42), urgency 1–5, 5 là khẩn nhất.

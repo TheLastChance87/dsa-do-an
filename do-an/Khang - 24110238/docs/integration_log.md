@@ -1,5 +1,21 @@
 # Nhật ký tích hợp TV3
 
+## Xác minh main ngày 21/12/2026
+
+- Nguồn chạy: [main tại `14e9c4b`](https://github.com/leminhhau-24110209/dsa-do-an/commit/14e9c4b98a610f28217b5b6e63e025ca93495058). Mã Python lấy theo commit này. Hai CSV tái tạo từ bộ sinh seed 42 của TV4 và khớp dấu kiểm nội dung với bản Raw trên GitHub sau khi chuẩn hóa xuống dòng.
+- Script TV3 chạy với đường dẫn mặc định. HashTable TV1, Heap TV2, Engine TV3 và CLI, storage, RecentBuffer TV4 đều được nạp từ các thư mục của nhóm.
+- Tích hợp 10k và 100k đều đạt. Sau chuỗi thao tác, lưu và đọc lại được 9.988 và 99.988 bệnh nhân đang chờ. Cả hai lượt kiểm tra đều qua kiểm tra trạng thái heap và map vị trí sau thao tác.
+- CLI chạy trực tiếp với cả hai CSV. Sau khi tìm, đổi mức khẩn, gọi một ca và xem recent, đọc lại được 9.999 và 99.999 dòng. Luồng D8 với bốn bệnh nhân cũng đạt và CSV sau demo còn đúng Cường.
+- Chạy kiểm tra nhanh script benchmark TV5 với 10 thao tác, 1 lượt trên mỗi tổ hợp, đủ hai cấu hình và 12 dòng kết quả. Báo cáo dùng [số liệu TV5 công bố](https://github.com/leminhhau-24110209/dsa-do-an/blob/14e9c4b98a610f28217b5b6e63e025ca93495058/do-an/An%20-%2024110156/bench/results_tv5.csv) gồm 200 thao tác mỗi lượt và 5 lượt.
+
+Từ gốc repo, chạy kiểm thử tích hợp bằng lệnh:
+
+```bash
+python "do-an/Khang - 24110238/tests/check_integration.py"
+```
+
+## Nhật ký các lượt thử trước khi ghép đủ module
+
 ## Nguồn và kết quả
 - tv4_buoc3.zip là bản mới nhất, thay cho bước 1/2; giữ nguyên storage.py, recent.py, cli.py, gen_data.py và các test TV4 (trừ đổi tên fixture patient tạm).
 - Chạy lại nguyên bản TV4: 25/25 test đạt (7 storage, 8 recent, 10 CLI dùng FakeEngine).

@@ -59,6 +59,15 @@ def nhap_urgency(loi_nhac):
         print("  Mức khẩn phải là số từ 1 đến 5.")
 
 
+def nhap_ma(loi_nhac):
+    """Hỏi đến khi người dùng nhập mã không rỗng (Engine báo lỗi nếu mã rỗng)."""
+    while True:
+        ma = input(loi_nhac).strip()
+        if ma:
+            return ma
+        print("  Mã bệnh nhân không được để trống.")
+
+
 def nap_du_lieu(engine, file):
     """Đọc file bằng storage rồi đưa từng bệnh nhân cho engine.
     Trả về seq lớn nhất để bệnh nhân mới nhận seq tiếp theo."""
@@ -109,11 +118,11 @@ def chay(engine, file_luu, seq_max):
             print("  Mời bệnh nhân:", hien_thi(p) if p else "(hàng đợi trống)")
 
         elif chon == "3":
-            p = engine.find(input("  Mã cần tìm: ").strip())
+            p = engine.find(nhap_ma("  Mã cần tìm: "))
             print(" ", hien_thi(p) if p else "Không tìm thấy mã này.")
 
         elif chon == "4":
-            ma = input("  Mã bệnh nhân: ").strip()
+            ma = nhap_ma("  Mã bệnh nhân: ")
             urg = nhap_urgency("  Mức khẩn mới (1–5): ")
             try:
                 p = engine.update_urgency(ma, urg)
@@ -122,7 +131,7 @@ def chay(engine, file_luu, seq_max):
                 print("  Lỗi:", e)
 
         elif chon == "5":
-            p = engine.leave(input("  Mã bệnh nhân rời đi: ").strip())
+            p = engine.leave(nhap_ma("  Mã bệnh nhân rời đi: "))
             print("  Đã rời hàng đợi:", hien_thi(p) if p else "Không tìm thấy mã này.")
 
         elif chon == "6":

@@ -68,6 +68,12 @@ class TestCLI(unittest.TestCase):
         out = chay_voi(["3", "BN999999", "5", "BN999999", "0"], self.engine, self.luu, self.seq)
         self.assertEqual(out.count("Không tìm thấy mã này."), 2)
 
+    def test_ma_rong_thi_hoi_lai(self):
+        out = chay_voi(["3", "", "BN000001", "5", "", "BN000001", "0"],
+                       self.engine, self.luu, self.seq)
+        self.assertEqual(out.count("Mã bệnh nhân không được để trống."), 2)
+        self.assertIsNone(self.engine.find("BN000001"))
+
     def test_hang_doi_trong(self):
         out = chay_voi(["2", "2", "2", "0"], self.engine, self.luu, self.seq)
         self.assertIn("(hàng đợi trống)", out)

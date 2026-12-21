@@ -133,11 +133,11 @@ flowchart TD
 
 Luồng nạp: CLI/điểm khởi động gọi storage.load, nhận bản ghi, gọi Engine.add từng bản ghi. Luồng lưu: lấy snapshot qua Engine.waiting_records, truyền cho storage.save. CLI chỉ nhận/hiển thị dữ liệu, không tự tìm ca ưu tiên hay lọc CSV theo id. Storage chỉ đọc/ghi; mọi MC/TC do DSA core xử lý. TV5 dùng Engine để kiểm thử và benchmark ngoài luồng nghiệp vụ. Sơ đồ và API cần đồng bộ với phần kiến trúc của TV4 trước khi nộp.
 
-## 8. Kế hoạch kiểm thử và bằng chứng còn thiếu
+## 8. Kế hoạch kiểm thử ban đầu
 
 Bản nháp Engine có test dùng test doubles cho add/find, trùng id, ưu tiên và tie-break, tăng/giảm urgency, leave, rỗng, mã thiếu, input sai, recent và chuỗi thao tác hỗn hợp. Test so sánh tập id và tham chiếu bản ghi giữa các double. Khi module thật đến, phải kiểm tra thêm heap property, position_map, va chạm hash, xóa root/giữa/cuối, các thao tác sau resize và tích hợp CLI/CSV. Cần ghi nhật ký lỗi thật và chạy lại test.
 
-Bằng chứng hiệu năng: TV5 thực hiện find/call_next so với baseline ở 10k/100k theo kế hoạch nhóm. Để biện minh riêng TC2, đề xuất thêm phép đo leave theo id và kiểm tra đúng đắn sau xóa, nếu nhóm có thời gian. Chưa có số liệu thực nghiệm của hệ thống thật; không đưa kết luận định lượng hoặc số đo giả. Khi nhận số liệu, đối chiếu với chi phí lý thuyết và giải thích ảnh hưởng hàm băm, resize, phân bố id, thiết lập đo.
+Bằng chứng hiệu năng: TV5 thực hiện find/call_next so với baseline ở 10k/100k theo kế hoạch nhóm. Để biện minh riêng TC2, đề xuất thêm phép đo leave theo id và kiểm tra đúng đắn sau xóa, nếu nhóm có thời gian. Kết quả thực nghiệm của hệ thống thật đã có ở mục 10.
 
 ## 9. Các việc phải hoàn thành trước khi gửi TV1
 
@@ -149,16 +149,25 @@ Bằng chứng hiệu năng: TV5 thực hiện find/call_next so với baseline 
 
 **Căn cứ:** Đề bài DASA230179 do người dùng cung cấp, mục 5.1–5.4, 6.1–6.2, 7, 9, 12, 18; bảng phân công TV1–TV5. Phần phân tích, hợp đồng và đề xuất kiểm thử là bản nháp hỗ trợ TV3, không phải nội dung nguyên văn của giảng viên.
 
-## 10. Cập nhật theo dữ liệu TV4 và TV5
+## 10. Kết quả tích hợp và benchmark
 
-Schema CSV đã xác nhận: id, name, urgency 1–5, seq tăng dần; ưu tiên urgency lớn, hòa thì seq nhỏ. CLI cấp seq, gọi Engine; persistence không gọi Engine. Recent mặc định 10, mới nhất trước. Engine Python dùng cùng tham chiếu Patient nội bộ và trả bản sao dataclass hoặc None. Đã tích hợp module TV4; Hash/Heap vẫn giả lập. Engine đánh dấu không an toàn khi mutation phát sinh ngoại lệ và chặn các thao tác tiếp theo, kể cả lưu snapshot; không rollback.
+Schema CSV đã xác nhận: id, name, urgency 1–5, seq tăng dần; ưu tiên urgency lớn, hòa thì seq nhỏ. CLI cấp seq, gọi Engine; persistence không gọi Engine. Recent mặc định 10, mới nhất trước. Engine Python dùng cùng tham chiếu Patient nội bộ và trả bản sao dataclass hoặc None. Ở lần kiểm thử ban đầu, module TV4 đã tích hợp và Hash/Heap còn là test doubles. Engine đánh dấu không an toàn khi mutation phát sinh ngoại lệ và chặn các thao tác tiếp theo, kể cả lưu snapshot; không rollback.
 
-| Naive (TV5), mean µs | 10k | 100k | Tỷ lệ |
-|---|---:|---:|---:|
-| find | 358.974 | 3526.845 | 9.82 |
-| call_next | 2956.589 | 20826.790 | 7.04 |
-| update_priority | 479.979 | 3124.003 | 6.51 |
+### Kiểm thử với module thật
 
-Nguồn: results_TV5.csv, mỗi dòng 1000 mẫu. Chưa biết ngôn ngữ, máy đo, cách chuẩn bị fixture, warm-up hay cách phục hồi trạng thái sau pop. Chỉ là baseline TV5 cung cấp; không suy diễn speedup hoặc xem update_priority là benchmark trực tiếp TC2. Đề xuất TV5 đo leave riêng, chạy lại naive và hệ thống thật bằng Python cùng cấu hình, đảm bảo workload và số bản ghi tương đương. Tỷ lệ trên mô tả số liệu, không chứng minh riêng Big O.
+Lần xác minh ngày 21/12/2026 dùng [main tại `14e9c4b`](https://github.com/leminhhau-24110209/dsa-do-an/commit/14e9c4b98a610f28217b5b6e63e025ca93495058). Engine kết nối HashTable TV1, Heap TV2, storage, RecentBuffer và CLI của TV4. Hai bộ CSV 10k và 100k đều đạt kiểm thử tra cứu, đổi mức khẩn, gọi theo ưu tiên và `seq`, hủy lượt chờ, giới hạn 10 ca gần nhất, lưu rồi đọc lại. Script cũng kiểm tra heap property và map vị trí sau thao tác. Xem [nhật ký tích hợp](integration_log.md) để chạy lại.
 
-Kiểm thử cập nhật: 46/46 test đạt (xem python_test_run.txt); gồm 25 test TV4, 4 test tích hợp, bộ test Engine và chuỗi 3000 thao tác ngẫu nhiên. Hash/Heap vẫn giả lập. Chi tiết xem integration_log.md và log chạy. Chưa xác nhận heap property/position map của TV2 hay hiệu năng hash TV1.
+### Kết quả TV5
+
+Đơn vị là µs/thao tác, lấy trung bình 5 lượt, mỗi lượt 200 thao tác. `naive_list` và `engine_heap_hash` dùng hai CSV TV4. Script dùng cùng seed cho mỗi lượt và dựng hàng đợi ngoài vùng đo.
+
+| Quy mô | Thao tác | Naive | Engine | Naive / Engine |
+|---:|---|---:|---:|---:|
+| 10.000 | `find` | 120.168 | 4.294 | 27.99× |
+| 10.000 | `call_next` | 494.909 | 77.714 | 6.37× |
+| 10.000 | `update_priority` | 208.301 | 13.977 | 14.90× |
+| 100.000 | `find` | 1291.857 | 3.213 | 402.07× |
+| 100.000 | `call_next` | 6571.842 | 94.998 | 69.18× |
+| 100.000 | `update_priority` | 1501.976 | 10.430 | 144.01× |
+
+Trong phép đo này, bản tích hợp nhanh hơn ở cả ba thao tác được đo. `update_priority` tương ứng TC1. Cần phép đo riêng cho `leave` nếu muốn định lượng TC2. [CSV benchmark TV5](https://github.com/leminhhau-24110209/dsa-do-an/blob/14e9c4b98a610f28217b5b6e63e025ca93495058/do-an/An%20-%2024110156/bench/results_tv5.csv)

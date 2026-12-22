@@ -60,6 +60,30 @@ class TestStorage(unittest.TestCase):
         with self.assertRaises(ValueError):
             storage.load(self.path)
 
+    def test_file_luu_tu_excel_co_bom(self):
+        # Excel lưu "CSV UTF-8" thêm 3 byte BOM ở đầu file, vẫn phải đọc được
+        self.write_text("\ufeffid,name,urgency,seq\r\nBN000001,An,2,1\r\n")
+        self.assertEqual(storage.load(self.path)[0]["id"], "BN000001")
+
+    def test_dong_hong_bao_dung_so_dong(self):
+        # Dòng 3 sai: thiếu ô, hoặc urgency không phải số -> ValueError ghi rõ dòng
+        for dong in ["BN000002", "BN000002,Binh", "BN000002,Binh,abc,2"]:
+            with self.subTest(dong=dong):
+                self.write_text("id,name,urgency,seq\nBN000001,An,2,1\n" + dong + "\n")
+                with self.assertRaisesRegex(ValueError, "Dòng 3"):
+                    storage.load(self.path)
+
+    def test_cat_dau_cach_thua(self):
+        # "BN1 " trong file phải nạp thành "BN1", nếu không CLI tìm "BN1" sẽ không thấy
+        self.write_text("id,name,urgency,seq\n BN1 , An ,2,1\n")
+        self.assertEqual(storage.load(self.path),
+                         [{"id": "BN1", "name": "An", "urgency": 2, "seq": 1}])
+
+    def test_ten_co_dau_phay_va_ngoac_kep(self):
+        data = [{"id": "BN000001", "name": 'Lê "Bi", An', "urgency": 1, "seq": 1}]
+        storage.save(self.path, data)
+        self.assertEqual(storage.load(self.path), data)
+
     def test_cat_dau_cach_o_ma(self):
         # File nhập tay hay dư dấu cách quanh mã bệnh nhân
         self.write_text("id,name,urgency,seq\n BN000001 ,An,3,1\n")

@@ -54,7 +54,7 @@ def nhap_urgency(loi_nhac):
     """Hỏi đến khi người dùng nhập đúng số nguyên 1–5."""
     while True:
         s = input(loi_nhac).strip()
-        if s.isdigit() and 1 <= int(s) <= 5:
+        if s in ("1", "2", "3", "4", "5"):
             return int(s)
         print("  Mức khẩn phải là số từ 1 đến 5.")
 
@@ -74,8 +74,11 @@ def nap_du_lieu(engine, file):
     seq_max = 0
     bo_qua = 0
     for d in storage.load(file):
-        if not engine.add(tu_dict(d)):   # add trả False nếu trùng mã
-            bo_qua += 1
+        try:
+            if not engine.add(tu_dict(d)):   # add trả False nếu trùng mã
+                bo_qua += 1
+        except ValueError as e:              # Engine từ chối, ví dụ urgency = 9
+            print("Bỏ qua %s: %s" % (d["id"], e))
         if d["seq"] > seq_max:          # chỉ ghi nhớ số đếm, không phải truy vấn
             seq_max = d["seq"]
     if bo_qua:
@@ -142,7 +145,12 @@ def chay(engine, file_luu, seq_max):
                 print("  %d. %s" % (i, hien_thi(p)))
 
         elif chon == "0":
-            storage.save(file_luu, [sang_dict(p) for p in engine.waiting_records()])
+            try:
+                storage.save(file_luu, [sang_dict(p) for p in engine.waiting_records()])
+            except OSError as e:             # ví dụ file đang mở trong Excel
+                print("  Không lưu được:", e)
+                print("  Hãy đóng file đó rồi chọn 0 lại.")
+                continue
             print("Đã lưu vào", file_luu)
             return
 
@@ -153,7 +161,11 @@ def chay(engine, file_luu, seq_max):
 def main(engine):
     file_nap = sys.argv[1] if len(sys.argv) > 1 else os.path.join(DATA_DIR, "patients_10k.csv")
     file_luu = sys.argv[2] if len(sys.argv) > 2 else os.path.join(DATA_DIR, "patients_saved.csv")
-    seq_max = nap_du_lieu(engine, file_nap)
+    try:
+        seq_max = nap_du_lieu(engine, file_nap)
+    except (OSError, ValueError) as e:       # không có file, hoặc file sai định dạng
+        print("Không nạp được file:", e)
+        return
     print("Đã nạp xong dữ liệu từ", file_nap)
     chay(engine, file_luu, seq_max)
 

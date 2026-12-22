@@ -64,6 +64,36 @@ class TestCLI(unittest.TestCase):
         self.assertIn("phải là số từ 1 đến 5", out)
         self.assertEqual(self.engine.find("BN000001").urgency, 3)
 
+    def test_urgency_ky_tu_so_la(self):
+        # "²".isdigit() là True nhưng int("²") lỗi -> phải hỏi lại, không được văng
+        out = chay_voi(["4", "BN000001", "²", "3", "0"], self.engine, self.luu, self.seq)
+        self.assertIn("phải là số từ 1 đến 5", out)
+
+    def test_nap_file_co_dong_engine_tu_choi(self):
+        # urgency 9 trong file: bỏ qua dòng đó và báo, vẫn nạp các dòng còn lại
+        storage.save(self.nap, [
+            {"id": "BN000001", "name": "An", "urgency": 9, "seq": 1},
+            {"id": "BN000002", "name": "Bình", "urgency": 5, "seq": 2},
+        ])
+        e, out = FakeEngine(), io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(cli.nap_du_lieu(e, self.nap), 2)
+        self.assertIn("Bỏ qua BN000001", out.getvalue())
+        self.assertIsNotNone(e.find("BN000002"))
+
+    def test_file_nap_khong_ton_tai(self):
+        out = io.StringIO()
+        with patch("sys.argv", ["cli.py", self.nap + ".khong_co"]), redirect_stdout(out):
+            cli.main(FakeEngine())
+        self.assertIn("Không nạp được file", out.getvalue())
+
+    def test_luu_loi_thi_khong_mat_phien(self):
+        # Lần lưu đầu lỗi (file đang mở trong Excel): báo lỗi, quay lại menu, lưu lại được
+        with patch("storage.save", side_effect=[PermissionError("đang mở"), None]) as gia:
+            out = chay_voi(["0", "0"], self.engine, self.luu, self.seq)
+        self.assertEqual(gia.call_count, 2)
+        self.assertIn("Không lưu được", out)
+
     def test_ma_khong_ton_tai(self):
         out = chay_voi(["3", "BN999999", "5", "BN999999", "0"], self.engine, self.luu, self.seq)
         self.assertEqual(out.count("Không tìm thấy mã này."), 2)

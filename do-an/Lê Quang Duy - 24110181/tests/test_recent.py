@@ -2,11 +2,25 @@
 Test cho recent.py.  Chạy:  python -m unittest discover -s tests -v
 """
 import os
+import random
 import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from recent import RecentBuffer  # noqa: E402
+
+
+class MangDem(list):
+    """List có đếm số lần đọc/ghi ô, để kiểm tra chi phí mà không cần đo giờ."""
+    doc = ghi = 0
+
+    def __getitem__(self, i):
+        self.doc += 1
+        return super().__getitem__(i)
+
+    def __setitem__(self, i, x):
+        self.ghi += 1
+        super().__setitem__(i, x)
 
 
 class TestRecentBuffer(unittest.TestCase):
@@ -61,6 +75,29 @@ class TestRecentBuffer(unittest.TestCase):
         p = {"id": "BN000001", "name": "Nguyễn Văn An", "urgency": 5, "seq": 1}
         b.push(p)
         self.assertEqual(b.latest(1), [p])
+
+    def test_ngau_nhien_doi_chieu_list(self):
+        # Đối chiếu với cách làm đơn giản chắc chắn đúng: giữ hết rồi lấy k người cuối
+        rng = random.Random(42)
+        for k in (1, 2, 10):
+            b, tat_ca = RecentBuffer(k), []
+            for x in range(200):
+                b.push(x)
+                tat_ca.append(x)
+                n = rng.randint(0, k + 3)
+                self.assertEqual(b.latest(n), tat_ca[-k:][::-1][:n])
+
+    def test_chi_phi_push_O1_latest_On(self):
+        # push luôn ghi đúng 1 ô dù buffer to hay nhỏ; latest(n) đọc đúng n ô
+        for k in (10, 1000):
+            b = RecentBuffer(k)
+            for x in range(k):          # làm đầy trước
+                b.push(x)
+            b.data = MangDem(b.data)
+            b.push("moi")
+            self.assertEqual((b.data.ghi, b.data.doc), (1, 0))
+            b.latest(5)
+            self.assertEqual((b.data.ghi, b.data.doc), (1, 5))
 
     def test_capacity_khong_hop_le(self):
         with self.assertRaises(ValueError):

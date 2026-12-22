@@ -16,7 +16,8 @@ COLUMNS = ["id", "name", "urgency", "seq"]
 def load(file):
     """Đọc file CSV, trả về list các dict bệnh nhân (giữ nguyên thứ tự dòng)."""
     patients = []
-    with open(file, "r", encoding="utf-8", newline="") as f:
+    # utf-8-sig: đọc được cả file có BOM do Excel lưu, file thường vẫn đọc như cũ
+    with open(file, "r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
         # File rỗng hoàn toàn: không có dòng tiêu đề -> trả về danh sách rỗng
         if reader.fieldnames is None:
@@ -27,12 +28,15 @@ def load(file):
                 raise ValueError("File thiếu cột: " + col)
         # Đọc từng dòng, đổi urgency và seq từ chuỗi sang số nguyên
         for row in reader:
-            patients.append({
-                "id": row["id"].strip(),
-                "name": row["name"],
-                "urgency": int(row["urgency"]),
-                "seq": int(row["seq"]),
-            })
+            try:
+                patients.append({
+                    "id": row["id"].strip(),       # cắt dấu cách thừa
+                    "name": row["name"].strip(),
+                    "urgency": int(row["urgency"]),
+                    "seq": int(row["seq"]),
+                })
+            except (AttributeError, TypeError, ValueError):   # thiếu ô (None) hoặc không phải số
+                raise ValueError("Dòng %d: thiếu ô, hoặc urgency/seq không phải số nguyên" % reader.line_num)
     return patients
 
 

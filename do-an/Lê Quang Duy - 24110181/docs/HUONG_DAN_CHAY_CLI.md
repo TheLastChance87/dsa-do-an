@@ -110,7 +110,7 @@ Mẹo khi demo: chạy thử một lần trước giờ báo cáo, và xóa `dem
 
 ## 6. Chạy kiểm thử
 
-Kiểm thử riêng của TV4 (storage, recent, CLI với engine giả), chạy trong thư mục TV4:
+Kiểm thử riêng của TV4 (storage, recent, gen_data, CLI với engine giả và với Engine thật), chạy trong thư mục TV4:
 
 ```powershell
 cd "do-an/Lê Quang Duy - 24110181"
@@ -128,6 +128,7 @@ python "do-an/Khang - 24110238/tests/check_integration.py"
 | Hiện tượng | Cách xử lý |
 |---|---|
 | `ModuleNotFoundError: engine` (hoặc `hash_table`, `heap`) | Chưa `git pull` bản mới, hoặc đổi tên thư mục thành viên. Giữ nguyên tên thư mục trong `do-an/`. |
-| `FileNotFoundError` lúc khởi động | Sai đường dẫn file nạp. Đường dẫn có dấu cách thì đặt trong ngoặc kép. |
+| `Không nạp được file: ...` lúc khởi động | Sai đường dẫn, hoặc file sai định dạng (thông báo ghi rõ cột hay dòng bị lỗi). Đường dẫn có dấu cách thì đặt trong ngoặc kép. |
 | Tiếng Việt hiển thị lỗi font trên Windows | Dùng Windows Terminal hoặc PowerShell mới, hoặc chạy `chcp 65001` trước. |
+| `Không lưu được: ...` khi chọn `0` | File lưu đang mở trong Excel. Đóng file rồi chọn `0` lại, dữ liệu trong phiên vẫn còn. |
 | Thay đổi trong phiên bị mất | Phải thoát bằng `0` thì mới lưu. |

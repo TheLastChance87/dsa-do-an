@@ -123,6 +123,8 @@ class Engine:
     def _check_id(key):
         if not isinstance(key, str) or not key.strip():
             raise ValueError("Mã bệnh nhân phải là chuỗi không rỗng.")
+        if key != key.strip():
+            raise ValueError("Mã bệnh nhân không được có dấu cách ở đầu hoặc cuối.")
 
     @staticmethod
     def _check_urgency(urgency):

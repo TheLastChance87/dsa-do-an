@@ -31,6 +31,13 @@ class TestEngine(unittest.TestCase):
         self.assertEqual(self.engine.find('A'), Patient('A', 'A', 2, 1))
         self.assertIsNone(self.engine.find('missing'))
 
+    def test_id_surrounding_spaces(self):
+        for key in (' A', 'A ', '\tA'):
+            with self.assertRaises(ValueError):
+                self.engine.add(Patient(key, 'An', 2, 1))
+        self.assert_consistent()
+        self.add('A', 2, 1)
+
     def test_duplicate(self):
         self.add('A', 2, 1)
         self.assertFalse(self.engine.add(Patient('A', 'other', 5, 2)))

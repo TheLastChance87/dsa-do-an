@@ -1,6 +1,6 @@
 # Interface Python — đề xuất TV3 cần TV1/TV2 xác nhận
 
-Python 3.9 trở lên; chạy theo cấu trúc src/ hiện tại của TV4. `Patient` là dataclass trong `src/patient.py`, dùng chung một lớp, không tạo lớp trùng tên. CSV gồm `id,name,urgency,seq`; dữ liệu mẫu có ID BN000001, urgency nguyên 1–5 (5 cao nhất), seq nguyên dương. Engine chấp nhận ID chuỗi không rỗng để tương thích CLI; định dạng ID chặt hơn cần nhóm chốt.
+Python 3.9 trở lên; chạy theo cấu trúc src/ hiện tại của TV4. `Patient` là dataclass trong `src/patient.py`, dùng chung một lớp, không tạo lớp trùng tên. CSV gồm `id,name,urgency,seq`; dữ liệu mẫu có ID BN000001, urgency nguyên 1–5 (5 cao nhất), seq nguyên dương. Engine chỉ nhận ID chuỗi không rỗng, không có dấu cách ở đầu hoặc cuối; storage cắt dấu cách quanh ID khi đọc CSV.
 
 ## Hợp đồng các module
 

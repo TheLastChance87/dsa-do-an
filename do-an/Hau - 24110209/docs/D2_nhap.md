@@ -15,17 +15,18 @@ Hệ thống lưu số lượng hồ sơ ngày càng nhiều và phải trả l�
 
 Cả ba yêu cầu mô tả hành vi người dùng cần, không nêu cách cài đặt.
 
-- **TC1: cập nhật mức khẩn cấp của một bệnh nhân cụ thể.** Một bệnh nhân đang chờ có thể trở nặng, khi đó nhân viên đổi mức khẩn cấp của chính người đó và thứ tự gọi phải thay đổi theo ngay. Khác MC1 và MC2 ở chỗ phải vừa tìm đúng một người vừa thay đổi vị trí của người đó trong thứ tự ưu tiên.
-- **TC2: bệnh nhân rời hàng đợi giữa chừng.** Bệnh nhân bỏ về hoặc hủy, nhân viên xóa đúng người đó khỏi hàng đợi, và người đó không được gọi nhầm sau đó. Khác MC1 và MC2 ở chỗ xóa một bệnh nhân bất kỳ chứ không phải người đứng đầu.
-- **TC3: xem danh sách vài bệnh nhân vừa được khám gần nhất.** Nhân viên cần xem nhanh các ca vừa khám (ví dụ 10 ca gần nhất, mới nhất trước) để trả lời bệnh nhân hoặc đối chiếu. Danh sách luôn được cập nhật khi có ca mới được khám và chỉ giữ một số lượng cố định.
+- **TC1: cập nhật mức khẩn cấp của một bệnh nhân cụ thể.** Một bệnh nhân đang chờ có thể trở nặng hoặc đỡ hơn, khi đó nhân viên tăng hoặc giảm mức khẩn cấp của chính người đó trong khoảng 1 đến 5. Lần gọi ca tiếp theo dùng mức mới; số thứ tự đến ban đầu được giữ nguyên để phân xử khi hai ca bằng mức. Nếu mã không có trong hàng đợi thì báo không tìm thấy và giữ nguyên dữ liệu. Khác MC1 và MC2 ở chỗ phải vừa tìm đúng một người vừa thay đổi vị trí của người đó trong thứ tự ưu tiên.
+- **TC2: bệnh nhân rời hàng đợi giữa chừng.** Khi bệnh nhân bỏ về hoặc hủy, người đó biến mất khỏi hàng đợi và khỏi việc tra cứu danh sách chờ, không được gọi lại từ lượt đăng ký đó, và cũng không xuất hiện trong danh sách vừa khám. Nếu mã không còn trong hàng đợi thì báo không tìm thấy và giữ nguyên dữ liệu. Khác MC1 và MC2 ở chỗ xóa một bệnh nhân bất kỳ chứ không phải người đứng đầu.
+- **TC3: xem danh sách vài bệnh nhân vừa được khám gần nhất.** Nhân viên cần xem nhanh các ca vừa khám để trả lời bệnh nhân hoặc đối chiếu. Danh sách giữ đúng 10 ca, mới nhất trước; khi có ca thứ 11 thì bỏ ca cũ nhất. Trong phạm vi mô phỏng của đồ án, một ca được tính là đã khám ngay khi được gọi thành công; thao tác xác nhận hoàn tất sau khi khám xong nằm ngoài phạm vi.
 
 ## 4. Cặp yêu cầu xung đột
 
-**MC2 (luôn lấy được ca khẩn cấp nhất ngay) và TC1/TC2 (tìm đúng một bệnh nhân theo mã rồi sửa hoặc xóa).**
+**MC2 (luôn lấy được ca khẩn cấp nhất ngay) và TC1 (tìm đúng một bệnh nhân theo mã rồi đặt lại vị trí theo mức khẩn cấp mới).**
 
 - Để luôn lấy được ca khẩn cấp nhất ngay, dữ liệu phải được tổ chức theo mức khẩn cấp.
-- Để tìm đúng một bệnh nhân theo mã rồi sửa hoặc xóa, dữ liệu phải được tổ chức theo mã.
+- Để cập nhật đúng một bệnh nhân theo mã, phải tìm được người đó rồi đặt lại vị trí của người đó theo mức mới, tức là dữ liệu phải được tổ chức theo mã.
 - Hai cách tổ chức này khác nhau; một cách tổ chức đơn lẻ không đáp ứng tốt cả hai. Cách giải quyết do nhóm chọn sẽ được trình bày trong D3.
+- TC2 cũng cần thao tác theo mã (xóa một người bất kỳ) nên chịu cùng sức ép với TC1, nhưng cặp xung đột chính của nhóm là MC2 với TC1.
 
 ## 5. Quy mô và dữ liệu
 

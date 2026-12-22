@@ -1,25 +1,35 @@
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import unittest
 
+tv3_root = Path(__file__).resolve().parents[1]
+project_dir = tv3_root.parent
+sys.path[:0] = [
+    str(tv3_root / "src"),
+    str(project_dir / "Hau - 24110209" / "src"),
+    str(project_dir / "Thinh - 24110338" / "src"),
+    str(project_dir / "Lê Quang Duy - 24110181" / "src"),
+]
+
 from engine import Engine, EngineConsistencyError
+from hash_table import HashTable
+from heap import Heap
 from patient import Patient
-from tv3_doubles import FakeHash, FakeHeap, FakeRecent
+from recent import RecentBuffer
 
 
 class TestEngine(unittest.TestCase):
     def setUp(self):
-        self.index = FakeHash()
-        self.heap = FakeHeap()
-        self.recent = FakeRecent(capacity=2)
+        self.index = HashTable()
+        self.heap = Heap()
+        self.recent = RecentBuffer(capacity=2)
         self.engine = Engine(self.index, self.heap, self.recent)
 
     def assert_consistent(self):
-        ids = [p.id for p in self.heap.records]
-        self.assertEqual(set(self.index.records), set(ids))
+        ids = [p.id for p in self.heap._data]
+        self.assertEqual({p.id for p in self.index.values()}, set(ids))
         self.assertEqual(len(ids), len(set(ids)))
-        for patient in self.heap.records:
+        for patient in self.heap._data:
             self.assertIs(self.index.get(patient.id), patient)
 
     def add(self, key, urgency, seq):
@@ -152,7 +162,7 @@ class TestEngine(unittest.TestCase):
     def test_detect_missing_heap_record(self):
         self.add('A', 3, 1)
         # Inject a faulty state on purpose; this tests a local consistency guard.
-        self.heap.records.clear()
+        self.heap.remove('A')
         with self.assertRaises(EngineConsistencyError):
             self.engine.leave('A')
         with self.assertRaises(EngineConsistencyError):
@@ -164,7 +174,7 @@ class TestEngine(unittest.TestCase):
         self.heap.push = broken_push
         with self.assertRaises(RuntimeError):
             self.engine.add(Patient('A', 'An', 3, 1))
-        self.assertIn('A', self.index.records)
+        self.assertIn('A', self.index)
         for action in (lambda: self.engine.find('A'), self.engine.call_next,
                        lambda: self.engine.leave('A'), lambda: self.engine.update_urgency('A', 4),
                        lambda: self.engine.add(Patient('B', 'B', 2, 2)),

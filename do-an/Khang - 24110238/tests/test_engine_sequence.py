@@ -1,13 +1,22 @@
-"""Reference-model test with deterministic random operations on test doubles."""
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import random
 import unittest
 
+tv3_root = Path(__file__).resolve().parents[1]
+project_dir = tv3_root.parent
+sys.path[:0] = [
+    str(tv3_root / "src"),
+    str(project_dir / "Hau - 24110209" / "src"),
+    str(project_dir / "Thinh - 24110338" / "src"),
+    str(project_dir / "Lê Quang Duy - 24110181" / "src"),
+]
+
 from engine import Engine
+from hash_table import HashTable
+from heap import Heap
 from patient import Patient
-from tv3_doubles import FakeHash, FakeHeap, FakeRecent
+from recent import RecentBuffer
 
 
 class TestEngineSequence(unittest.TestCase):
@@ -15,7 +24,7 @@ class TestEngineSequence(unittest.TestCase):
         for seed in (1, 42, 2026):
             with self.subTest(seed=seed):
                 rng = random.Random(seed)
-                index, heap, recent = FakeHash(), FakeHeap(), FakeRecent(10)
+                index, heap, recent = HashTable(), Heap(), RecentBuffer(10)
                 engine = Engine(index, heap, recent)
                 waiting, history = {}, []
                 seq = 0
@@ -49,8 +58,8 @@ class TestEngineSequence(unittest.TestCase):
                             n = rng.randrange(15)
                             self.assertEqual(engine.latest(n), history[:n])
                         self.assertEqual({p.id: p for p in engine.waiting_records()}, waiting)
-                        self.assertEqual({p.id: p for p in heap.records}, waiting)
-                        self.assertEqual(len(heap.records), len(waiting))
+                        self.assertEqual({p.id: p for p in heap._data}, waiting)
+                        self.assertEqual(len(heap), len(waiting))
                         self.assertEqual(engine.latest(), history)
-                        for p in heap.records:
+                        for p in heap._data:
                             self.assertIs(index.get(p.id), p)

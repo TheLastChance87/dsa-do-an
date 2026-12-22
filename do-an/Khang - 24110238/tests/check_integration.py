@@ -1,9 +1,3 @@
-"""Exercise TV3 with TV1 HashTable, TV2 Heap, and TV4 CLI, storage, and RecentBuffer.
-
-By default, load the modules and CSVs from the sibling team directories.
-Use --tv2-src to point to the Heap source in a tv2-heap checkout if needed.
-"""
-
 import argparse
 import sys
 from pathlib import Path
@@ -70,7 +64,7 @@ def main():
     tv1_src = args.tv1_src.resolve(strict=True)
     tv2_src = args.tv2_src.resolve()
     if not (tv2_src / "heap.py").is_file():
-        parser.error(f"heap.py not found in {tv2_src}. Pass --tv2-src from tv2-heap.")
+        parser.error(f"heap.py not found in {tv2_src}. Use --tv2-src to specify the directory containing heap.py.")
     tv4_root = args.tv4_root.resolve(strict=True)
     sys.path[:0] = [str(tv3_root / "src"), str(tv1_src), str(tv2_src), str(tv4_root / "src")]
 

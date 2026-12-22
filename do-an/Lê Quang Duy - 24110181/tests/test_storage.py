@@ -60,6 +60,11 @@ class TestStorage(unittest.TestCase):
         with self.assertRaises(ValueError):
             storage.load(self.path)
 
+    def test_cat_dau_cach_o_ma(self):
+        # File nhập tay hay dư dấu cách quanh mã bệnh nhân
+        self.write_text("id,name,urgency,seq\n BN000001 ,An,3,1\n")
+        self.assertEqual(storage.load(self.path)[0]["id"], "BN000001")
+
     def test_khong_sap_xep(self):
         # storage giữ nguyên thứ tự dòng trong file, không tự sắp xếp
         data = [

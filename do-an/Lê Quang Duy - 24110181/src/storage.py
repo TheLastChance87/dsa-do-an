@@ -28,7 +28,7 @@ def load(file):
         # Đọc từng dòng, đổi urgency và seq từ chuỗi sang số nguyên
         for row in reader:
             patients.append({
-                "id": row["id"],
+                "id": row["id"].strip(),
                 "name": row["name"],
                 "urgency": int(row["urgency"]),
                 "seq": int(row["seq"]),
